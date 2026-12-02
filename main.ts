@@ -8,7 +8,11 @@ import { fileURLToPath } from "node:url";
 
 const repoRoot = dirname(fileURLToPath(import.meta.url));
 const postsPath = join(repoRoot, "POSTS.json");
-const outDir = process.env.OUTPUT_DIR || join(repoRoot, "output");
+const outDirRaw =
+  process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR || "./output";
+const outDir = outDirRaw.startsWith("/")
+  ? outDirRaw
+  : join(repoRoot, outDirRaw);
 
 function fail(message: string): never {
   console.error(`ERROR: ${message}`);
